@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaveri Shinde | Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-light: #f4f6fb;
+      --bg-dark: #0f172a;
+      --card-light: rgba(255, 255, 255, 0.7);
+      --card-dark: rgba(30, 41, 59, 0.7);
+      --text-light: #0f172a;
+      --text-dark: #e5e7eb;
+      --primary: linear-gradient(135deg, #6366f1, #22d3ee);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: all 0.4s ease;
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      z-index: 1000;
+    }
+
+    body.dark header {
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    header h2 {
+      font-weight: 600;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background: #6366f1;
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .toggle {
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 120px 10%;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      background: var(--primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h3 {
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .hero p {
+      max-width: 500px;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-light);
+      backdrop-filter: blur(15px);
+      padding: 25px;
+      border-radius: 18px;
+      margin-top: 30px;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    body.dark .card {
+      background: var(--card-dark);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    /* Skills */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .skill {
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Contact */
+    .contact a {
+      display: inline-block;
+      margin-right: 15px;
+      font-size: 22px;
+      color: inherit;
+      transition: transform 0.3s;
+    }
+
+    .contact a:hover {
+      transform: scale(1.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Kaveri</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="toggle" onclick="toggleMode()"><i class="fa-solid fa-moon"></i></div>
+</header>
+
+<section id="home" class="hero show">
+  <h1>Kaveri Machhindra Shinde</h1>
+  <h3>B. Pharmacy Student</h3>
+  <p>Motivated B Pharmacy student with a strong interest in healthcare, pharmaceuticals, and continuous learning. Passionate about building a professional future in the medical and pharmaceutical field.</p>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="card">
+    <p>I am currently pursuing Bachelor of Pharmacy (B Pharmacy). I am dedicated, detail-oriented, and eager to learn new concepts related to pharmaceuticals, healthcare, and research. I aim to grow as a professional and contribute meaningfully to the healthcare industry.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects & Work</h2>
+  <div class="projects">
+    <div class="card">Academic Presentations & Seminar Projects</div>
+    <div class="card">Practical Lab Work & Case Studies</div>
+    <div class="card">Pharmacy-Related Assignments & Reports</div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="card skill">Pharmaceutical Knowledge</div>
+    <div class="card skill">Laboratory Practices</div>
+    <div class="card skill">Presentation Skills</div>
+    <div class="card skill">Research & Documentation</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="card contact">
+    <p>Email: <strong>kaverishinde9423@gmail.com</strong></p>
+    <br />
+    <a href="mailto:kaverishinde9423@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="#"><i class="fa-brands fa-github"></i></a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Kaveri Machhindra Shinde | Portfolio
+</footer>
+
+<script>
+  function toggleMode() {
+    document.body.classList.toggle('dark');
+  }
+
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
